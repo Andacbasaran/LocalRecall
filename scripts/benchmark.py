@@ -195,7 +195,10 @@ def _render_brand_icons(assets_dir: Path) -> None:
 
 def _capture_studio_previews(assets_dir: Path) -> None:
     """Captures 4 real populated Studio 2.0 UI screenshots offscreen at 1080x680."""
+    from PyQt6.QtCore import QLocale
     from PyQt6.QtWidgets import QApplication
+
+    QLocale.setDefault(QLocale(QLocale.Language.English, QLocale.Country.UnitedStates))
 
     from localrecall.ui.main_window import MainWindow
     from localrecall.ui.theme import build_studio_stylesheet

@@ -1,7 +1,24 @@
 # Changelog
 
 All notable changes to **LocalRecall** are documented in this file.
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Routine bug fixes, hardening, UI polish, and documentation updates are batched into **patch** releases (`x.y.Z`, e.g., `1.0.1`, `1.0.2`); minor (`x.Y.0`) bumps are reserved for substantial new features.
+
+## [Unreleased]
+
+> **Next planned release:** `1.0.1` (Patch — Stability, Privacy Hardening & Documentation)
+
+### Fixed
+- **System Tray Shutdown & Thread Safety:** Resolved system tray quit `SIGABRT` via idempotent shutdown and safe `CaptureService`/`QThread` teardown; hardened thread locks, FTS5 update triggers, and chunked SQL `IN` queries.
+- **Cross-Box PII Redaction & Turkish Privacy Shield:** Implemented cross-box PII redaction and WebP blur, cleared stale thumbnail cache, added ISO 7064 mod-97 IBAN and extended token patterns, and normalized Turkish uppercase (`GİZLİ`/`ŞİFRE`) in Privacy Shield.
+
+### Security
+- **Fail-Closed Updater & Vault Hardening:** Enforced fail-closed SHA-256 + architecture-safe updater checks, `MediaStore` path traversal protection, `0o700`/`0o600` vault permissions, and atomic config writes.
+
+### Documentation
+- **English Studio Preview Assets:** Forced `en_US` locale in `scripts/benchmark.py` and regenerated `assets/ui_preview_settings.png` so numeric controls use standard English decimal formatting (`3.00`, `0.015`, `5.0`).
+- **Release & Versioning Discipline:** Standardized Keep a Changelog `[Unreleased]` tracking and patch-first SemVer release guidelines (`CONTRIBUTING.md`, `.github/release.yml`).
 
 ## [1.0.0] — 2026-11-24
 
@@ -42,3 +59,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 - Initial Windows prototype with MSS screen capture, RapidOCR CPU extraction, SQLite FTS5 + N-Gram hybrid search, basic privacy blocklist, PyQt6 viewer, and system tray.
+
+[Unreleased]: https://github.com/Andacbasaran/LocalRecall/compare/v1.0.0...HEAD
